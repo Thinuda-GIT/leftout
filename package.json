@@ -1,0 +1,16 @@
+{
+  "name": "leftout",
+  "version": "1.0.0",
+  "description": "Compare an AI summary with the document it came from. See what it leaves out and what it made up.",
+  "license": "MIT",
+  "author": "Thinuda Weththasingha",
+  "homepage": "https://thinuda-git.github.io/leftout/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thinuda-GIT/leftout.git"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}

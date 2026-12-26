@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+  <title>leftout: what did the AI leave out?</title>
+  <meta name="description" content="Compare an AI summary with the document it came from. See which parts are missing and which sentences are not in the document.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fff' stroke='%23222' stroke-width='2'/%3E%3Cpath d='M6 9h20M6 23h13' stroke='%23222' stroke-width='3'/%3E%3Cpath d='M5 16h22' stroke='%23f4ee2a' stroke-width='9'/%3E%3Cpath d='M6 16h20' stroke='%23222' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <p class="name">leftout</p>
+    <a href="https://github.com/Thinuda-GIT/leftout">Source code</a>
+  </header>
+
+  <main id="ask">
+    <h1>What did the AI <mark>leave out?</mark></h1>
+    <p class="lead">Compare an AI summary with the document it came from.</p>
+    <form id="form">
+      <div class="box" id="drop">
+        <label for="doc">1. Your document</label>
+        <textarea id="doc" placeholder="Paste the full text here"></textarea>
+        <div class="card" id="card" hidden><p><b id="filename"></b><span id="fileinfo"></span></p><button type="button" class="plain" id="remove">Use another one</button></div>
+        <label class="open"><input type="file" id="file" accept=".pdf,.docx,.pptx,.txt,.md,.html,.htm"><span>Open a PDF, Word or PowerPoint file</span></label>
+      </div>
+      <div class="box">
+        <label for="sum">2. The AI’s summary</label>
+        <textarea id="sum" placeholder="Paste what the AI wrote here"></textarea>
+        <button type="button" class="plain" id="try">Fill in an example</button>
+      </div>
+      <p class="bad" id="problem" role="alert" hidden></p>
+      <p class="go"><button class="press">Compare them</button><span>Both texts stay on your device.</span></p>
+    </form>
+  </main>
+
+  <main id="answer" hidden>
+    <h1 id="headline" tabindex="-1"></h1>
+    <p class="lead" id="sub"></p>
+    <div id="gone"></div>
+    <div class="actions">
+      <button type="button" class="press" id="copy">Copy a message for the AI</button>
+      <label class="check"><input type="checkbox" id="small"> Also mark smaller gaps</label>
+      <button type="button" class="plain" id="again">Compare something else</button>
+    </div>
+    <details id="preview"><summary>Read the message first</summary><pre id="message"></pre></details>
+    <div class="panes">
+      <section aria-labelledby="h-doc"><h2 id="h-doc">Your document</h2><p class="key" id="dockey"></p><div id="document"></div></section>
+      <section aria-labelledby="h-sum"><h2 id="h-sum">The AI’s summary</h2><p class="key" id="sumkey"></p><div id="summary"></div></section>
+    </div>
+    <p class="limits">leftout compares words, numbers and names. It does not understand meaning, so read the marked places yourself. It can miss a sentence that uses the right words in the wrong way.</p>
+  </main>
+  <p class="unseen" id="live" role="status"></p>
+  <noscript><p>This page needs JavaScript to compare the texts.</p></noscript>
+  <script src="core.js"></script>
+  <script src="files.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
